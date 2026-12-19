@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Digital Motion demonstration website -->
+    <meta name="robots" content="noindex, nofollow" data-dm-demo>
+    <script src="dm/dm-config.js?v=e681c21d7a"></script>
+    <script src="dm/dm-demo.js?v=e681c21d7a"></script>
+    <link rel="icon" href="dm/favicon.ico" sizes="48x48" data-dm-demo>
+    <link rel="icon" href="dm/icon.png" sizes="192x192" type="image/png" data-dm-demo>
+    <link rel="apple-touch-icon" href="dm/apple-icon.png" sizes="180x180" data-dm-demo>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darbo Immobilier — démo portail immobilier · Demo by Digital Motion</title>
+<meta name="claude:search" content="Demo real estate portal for a fictional Moroccan property site called Darbo Immobilier. A photo hero with buy, rent and new-build search tabs, featured listings with price, surface and rooms, new development projects, browse by city, price per square metre bars and a valuation form, like a national property listings portal. Terracotta and slate colours, French copy, prices in dirhams.">
+<style>
+@font-face{font-family:"Outfit";src:url(fonts/outfit-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--p:#b8452a;--p2:#8e3320;--d:#1f2a33;--ink:#1f2a33;--mut:#64707a;--line:#e4e7ea;--bg:#fff;--soft:#f6f4f2}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme]{color-scheme:light}
+button{-webkit-appearance:none;appearance:none;color:inherit;background-color:transparent}
+input,select,textarea{color:inherit;-webkit-text-fill-color:currentColor}
+a:has(>div),a:has(>img),a:has(>h3){display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;font-size:16px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:600;cursor:pointer}
+h1,h2,h3{line-height:1.1;margin:0}
+.dm{background:#111;color:#fff;font-size:13px;text-align:center;padding:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="dm">Site de démonstration · portail immobilier fictif · réalisé par Digital Motion</div>
+
+<style>
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
+header .w{display:flex;align-items:center;gap:22px;padding-block:13px}
+.logo{font:700 26px/1 Outfit;color:var(--d);margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;background:var(--p);border-radius:8px 8px 2px 8px;display:inline-block}
+header nav{display:flex;gap:20px;font-weight:500}
+@media(max-width:820px){header nav{display:none}}
+.hero{position:relative;min-height:520px;display:grid;align-items:center;color:#fff}
+.hero>img{position:absolute;inset:0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,28,34,.8),rgba(20,28,34,.25));z-index:1}
+.hero .w{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:640px}
+.hero p{max-width:540px;font-size:18px;opacity:.9}
+.box{background:#fff;color:var(--ink);border-radius:14px;padding:16px;max-width:880px;margin-top:22px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{border:0;background:var(--soft);border-radius:999px;padding:9px 18px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--d);color:#fff}
+.fields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.fields input,.fields select{border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px;background:#fff}
+@media(max-width:760px){.fields{grid-template-columns:1fr 1fr}.fields input,.fields .btn{grid-column:1/-1}}
+.stats{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+.stats b{display:block;font-size:26px}
+</style>
+<header><div class="w"><a class="logo" href="#"><i></i>darbo</a><nav><a href="#">Acheter</a><a href="#">Louer</a><a href="#">Neuf</a><a href="#">Vacances</a><a href="#">Prix au m²</a><a href="#">Agences</a></nav><button class="btn" id="pub">Publier une annonce</button></div></header>
+<section class="hero"><img src="img/villa.jpg" alt="Villa moderne avec piscine"><div class="w"><h1>Trouvez votre bien immobilier au Maroc</h1><p>Achat, location, projets neufs : des milliers d'annonces de particuliers, d'agences et de promoteurs.</p>
+<div class="box"><div class="tabs" id="tabs"><button class="on" data-t="Acheter">Acheter</button><button data-t="Louer">Louer</button><button data-t="Neuf">Neuf</button></div>
+<form class="fields" id="sf"><input id="loc" placeholder="Ville ou quartier (ex. Agdal, Maârif)" aria-label="Ville ou quartier"><select id="typ" aria-label="Type de bien"><option value="">Tous les biens</option><option>Appartement</option><option>Villa</option><option>Bureau</option><option>Riad</option></select><select id="bud" aria-label="Budget"><option value="">Budget max</option><option value="10000">10 000 DH / mois</option><option value="1000000">1 000 000 DH</option><option value="2000000">2 000 000 DH</option><option value="5000000">5 000 000 DH</option></select><button class="btn">Rechercher</button></form></div>
+<div class="stats"><span><b>120 000+</b>annonces</span><span><b>1 800</b>agences partenaires</span><span><b>45</b>villes couvertes</span></div><p style="font-size:13px;opacity:.7;margin-top:6px">Chiffres d'exemple.</p></div></section>
+
+<style>
+.sec{padding-block:44px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-size:clamp(24px,3vw,32px)}
+.sh a{color:var(--p);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card .im{aspect-ratio:3/2;position:relative}
+.card .tag{position:absolute;left:10px;top:10px;background:#fff;color:var(--d);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.card .tag.h{background:var(--p);color:#fff}
+.card .b{padding:16px;display:grid;gap:6px}
+.card .pr{font-size:22px;font-weight:700;color:var(--p)}
+.card h3{font-size:17px;font-weight:600}
+.card .loc{color:var(--mut);font-size:14px}
+.feat{display:flex;gap:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.feat b{color:var(--ink)}
+.none{padding:30px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--mut);grid-column:1/-1}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="sec"><div class="w"><div class="sh"><div><h2 id="lt">Annonces premium</h2><p style="margin:4px 0 0;color:var(--mut)">Biens d'exemple, prix indicatifs.</p></div><a href="#">Voir toutes les annonces ›</a></div><div class="grid" id="grid"></div></div></section>
+
+<style>
+.neuf{background:var(--d);color:#fff}
+.neuf .sh a{color:#ffb39e}
+.prow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.proj{background:#2a3742;border-radius:12px;overflow:hidden;scroll-snap-align:start}
+.proj .im{aspect-ratio:16/10}
+.proj .b{padding:16px}
+.proj h3{font-size:19px}
+.proj p{margin:6px 0 0;color:#c8d1d8;font-size:14px}
+.proj .bar{height:8px;background:#3d4c58;border-radius:4px;margin-top:12px;overflow:hidden}.proj .bar i{display:block;height:100%;background:#ffb39e}
+.cities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.city{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;color:#fff}
+.city::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.7))}
+.city div{position:absolute;left:14px;bottom:12px;z-index:1}
+.city b{font-size:20px;display:block}
+@media(max-width:800px){.cities{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m2{display:grid;gap:10px;max-width:760px}
+.m2 .r{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:15px}
+.m2 .t{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.m2 .t i{display:block;height:100%;background:var(--p);border-radius:7px}
+.m2 .r span:last-child{text-align:right;font-weight:600}
+@media(max-width:560px){.m2 .r{grid-template-columns:100px minmax(0,1fr) 90px;font-size:13px}}
+</style>
+<section class="sec neuf"><div class="w"><div class="sh"><h2>Projets neufs à la une</h2><a href="#">Tous les projets ›</a></div><div class="prow" id="proj"></div></div></section>
+<section class="sec"><div class="w"><div class="sh"><h2>L'immobilier par ville</h2></div><div class="cities" id="cities"></div></div></section>
+<section class="sec" style="background:var(--soft)"><div class="w"><div class="sh"><div><h2>Prix moyen au m² — appartements</h2><p style="margin:4px 0 0;color:var(--mut)">Valeurs d'exemple pour la démonstration.</p></div></div><div class="m2" id="m2"></div></div></section>
+
+<style>
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.est .im{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.est form{display:grid;gap:10px;margin-top:16px}
+.est input,.est select{border:1px solid var(--line);border-radius:8px;padding:12px}
+.est .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{background:var(--soft);border-radius:10px;padding:14px;font-weight:600;display:none}
+@media(max-width:800px){.est{grid-template-columns:1fr}}
+footer{background:var(--d);color:#b5c0c8;padding-block:34px;font-size:14px}
+footer .c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}footer h4{color:#fff;margin:0 0 8px}footer a{display:block;padding:3px 0}
+@media(max-width:700px){footer .c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hero{min-height:0;padding:28px 0 34px}}.city::after{background:linear-gradient(rgba(0,0,0,.05) 30%,rgba(0,0,0,.78))}.city div{text-shadow:0 1px 8px rgba(0,0,0,.6)}</style>
+<section class="sec"><div class="w est"><div class="im"><img src="img/apt2.jpg" alt="Salon lumineux avec grandes fenêtres"></div><div><h2>Estimez votre bien gratuitement</h2><p style="color:var(--mut)">Une première estimation en 30 secondes, puis un conseiller vous rappelle pour affiner.</p><form id="ef"><div class="two"><select id="ecity" aria-label="Ville"><option value="13500">Casablanca</option><option value="12000">Rabat</option><option value="11000">Marrakech</option><option value="9500">Tanger</option><option value="7000">Kénitra</option></select><input id="esurf" inputmode="numeric" placeholder="Surface en m²" aria-label="Surface en m²" required></div><select id="eetat" aria-label="État"><option value="1">Bon état</option><option value="1.12">Neuf / rénové</option><option value="0.88">À rafraîchir</option></select><button class="btn">Estimer</button><div class="res" id="eres"></div></form></div></div></section>
+<footer><div class="w c"><div><b style="color:#fff;font-size:22px">darbo</b><p>Portail immobilier fictif pour démonstration.</p></div><div><h4>Rechercher</h4><a href="#">Appartements à vendre</a><a href="#">Villas à vendre</a><a href="#">Locations</a></div><div><h4>Professionnels</h4><a href="#">Espace agence</a><a href="#">Promoteurs</a><a href="#">Publicité</a></div><div><h4>Darbo</h4><a href="#">Guide de l'acheteur</a><a href="#">Prix au m²</a><a href="#">Contact</a></div></div><p data-dm-copy style="clear:both;margin:28px auto 0;padding:16px 20px 0;max-width:1200px;font-size:13px;line-height:1.5;text-align:center;opacity:.8;border-top:1px solid rgba(127,127,127,.25)">© 2026 Digital Motion</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const B=[["Appartement 3 pièces lumineux","apt1",1280000,"Agdal, Rabat","Acheter","Appartement",95,2,2],["Villa contemporaine avec piscine","villa",4900000,"Route de l'Ourika, Marrakech","Acheter","Villa",420,5,4],["Grand salon vue dégagée","apt2",9500,"Maârif, Casablanca","Louer","Appartement",130,3,2],["Plateau de bureaux 220 m²","office",3100000,"Casa Finance City","Acheter","Bureau",220,0,2],["Riad rénové de 6 chambres","zellige",2650000,"Médina, Fès","Acheter","Riad",260,6,6],["Appartement familial avec terrasse","apt2",1650000,"Gauthier, Casablanca","Acheter","Appartement",140,3,2],["Villa de plain-pied, jardin","villa",3450000,"Souissi, Rabat","Acheter","Villa",310,4,3],["Studio meublé près du tram","apt1",5200,"Hay Riad, Rabat","Louer","Appartement",48,1,1],["Résidence Les Jardins, 2 ch.","apt2",890000,"Mimosas, Kénitra","Neuf","Appartement",82,2,1],["Villa jumelée sur plan","villa",2300000,"Dar Bouazza","Neuf","Villa",210,4,3]];
+let tab='Acheter';
+const draw=()=>{const q=$('loc').value.toLowerCase(),t=$('typ').value,b=+$('bud').value||1e12;
+const r=B.filter(x=>x[4]===tab&&(!q||x[3].toLowerCase().includes(q))&&(!t||x[5]===t)&&x[2]<=b);
+$('lt').textContent={Acheter:'Biens à vendre',Louer:'Biens à louer',Neuf:'Logements neufs'}[tab];
+$('grid').innerHTML=r.length?r.map(x=>`<a class="card" href="#"><div class="im"><img src="img/${x[1]}.jpg" alt=""><span class="tag${x[4]==='Neuf'?' h':''}">${x[5]}</span></div><div class="b"><span class="pr">${x[2].toLocaleString('fr-FR')} DH${x[4]==='Louer'?' / mois':''}</span><h3>${x[0]}</h3><span class="loc">${x[3]}</span><div class="feat"><span><b>${x[6]}</b> m²</span>${x[7]?`<span><b>${x[7]}</b> ch.</span>`:''}<span><b>${x[8]}</b> sdb</span></div></div></a>`).join(''):'<div class="none">Aucun bien pour ces critères. Élargissez la zone ou le budget.</div>'};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;[...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b));draw()});
+$('sf').addEventListener('submit',e=>{e.preventDefault();draw();$('grid').scrollIntoView({behavior:'smooth'})});
+['loc','typ','bud'].forEach(i=>$(i).addEventListener('input',draw));draw();
+const P=[["Résidence Al Waha","apt2","Kénitra · dès 690 000 DH","Livraison 2027",65],["Les Terrasses d'Anfa","villa","Casablanca · dès 2,1 M DH","Livraison 2028",30],["Jardins de l'Oasis","apt1","Marrakech · dès 820 000 DH","Livraison 2027",80],["Bureaux Atlas Center","office","Rabat · dès 18 000 DH/m²","Livraison 2026",95]];
+$('proj').innerHTML=P.map(p=>`<a class="proj" href="#"><div class="im"><img src="img/${p[1]}.jpg" alt=""></div><div class="b"><h3>${p[0]}</h3><p>${p[2]}</p><p>${p[3]} · ${p[4]} % vendu</p><div class="bar"><i style="width:${p[4]}%"></i></div></div></a>`).join('');
+const C=[["Casablanca","office","38 400 annonces"],["Rabat","apt1","17 900 annonces"],["Marrakech","villa","21 300 annonces"],["Fès","zellige","8 600 annonces"]];
+$('cities').innerHTML=C.map(c=>`<a class="city" href="#"><img src="img/${c[1]}.jpg" alt=""><div><b>${c[0]}</b>${c[2]}</div></a>`).join('');
+const M=[["Anfa, Casablanca",24000],["Agdal, Rabat",17500],["Guéliz, Marrakech",14000],["Malabata, Tanger",12500],["Maârif, Casablanca",15500],["Mimosas, Kénitra",9000]];
+const mx=Math.max(...M.map(m=>m[1]));
+$('m2').innerHTML=M.map(m=>`<div class="r"><span>${m[0]}</span><div class="t"><i style="width:${m[1]/mx*100}%"></i></div><span>${m[1].toLocaleString('fr-FR')} DH</span></div>`).join('');
+$('ef').addEventListener('submit',e=>{e.preventDefault();const s=+$('esurf').value||0,v=s*$('ecity').value*$('eetat').value,r=$('eres');r.style.display='block';r.textContent=s?`Estimation indicative : ${(Math.round(v*.92/1e4)*1e4).toLocaleString('fr-FR')} – ${(Math.round(v*1.08/1e4)*1e4).toLocaleString('fr-FR')} DH (démo)`:'Indiquez la surface.'});
+$('pub').addEventListener('click',()=>{$('ef').scrollIntoView({behavior:'smooth'})});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+window.DM_DEMO={"id":"real-estate-dm","name":"Darbo Immobilier","niche":{"en":"Real estate","fr":"Immobilier","ar":"العقارات"},"whatsapp":"212644490110","home":"https://www.digital-motion.ma/{lang}/work/#demos"};
